@@ -218,6 +218,14 @@ stored at a time (a new one replaces the last), so work in two phases (vault ski
   to `pratiche.*` plus the subject category the result goes into (e.g. `tari.*`).
   Ask for it when the first update is refused with `append_only`.
 
+- Contact details: when a form or portal asks for any of them, look up email, phone and PEC
+  together (`identity.email`, `identity.phone`, `identity.pec`; a business's own are
+  `business.email`, `business.telefono`, `business.pec`) before asking the user for one or
+  saying one is missing. Never leave out one the vault has without asking: say that it is
+  there and what giving it to this ente changes, as the page says it (INPS, for one, then
+  sends all its letters to the PEC only, none on paper), and let the user choose. Afterwards
+  check whether the ente wants it verified (a code sent to it), and make that a
+  `prossimo_passo`.
 - Missing data: ask the user, then offer to save it to the vault (show old and new
   value before overwriting).
 - Already-filled documents: compare them with the vault and report mismatches;
